@@ -6,24 +6,24 @@ class DeviceSlot < Formula
   on_macos do
     on_arm do
       url "https://github.com/loaful/device-slot/releases/download/v0.6.0/device-slot_v0.6.0_darwin_arm64.tar.gz"
-      sha256 "115f2a05967c831a4b5a904734dc92d83b9c571db6d479e1c7be135f76c51175"
+      sha256 "693d2f150ccc85ce29f259cb5805b6aa98c818397c0ad70f2249d56c7f09bf9e"
     end
 
     on_intel do
       url "https://github.com/loaful/device-slot/releases/download/v0.6.0/device-slot_v0.6.0_darwin_amd64.tar.gz"
-      sha256 "3ec62b05e5732ff3927024abdca29dd19c81dc9fad8ed6d52a5e9d727cd228e5"
+      sha256 "7bae563e6711bd3f3dc0c7588db67aca2bfc3405f1087626d0723909dd69e0d3"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/loaful/device-slot/releases/download/v0.6.0/device-slot_v0.6.0_linux_arm64.tar.gz"
-      sha256 "e13c8a0c446edf2bbc3640cb9ef3685962eea0e6fb46978f3e5e0cdb18dc2a99"
+      sha256 "22698907b59fb5495a86a6a9ef2e62a87fdc98227d79fcaa2b7ff88ca736c435"
     end
 
     on_intel do
       url "https://github.com/loaful/device-slot/releases/download/v0.6.0/device-slot_v0.6.0_linux_amd64.tar.gz"
-      sha256 "2f5ace71f7586293e8bcf8199004927f0e0eb46675a5140a469a643c809f23c5"
+      sha256 "65aeec5d5aa9f02a0d6fbd133264bd0958b5f0b25b5a0a50f764028ae4ee7369"
     end
   end
 
