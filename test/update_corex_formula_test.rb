@@ -15,18 +15,32 @@ class UpdateCorexFormulaTest < Minitest::Test
 
   def test_renders_all_supported_archives
     formula = CorexFormula.render("v1.5.0", CHECKSUMS)
+    base = "https://github.com/loaful/corex/releases/download/v1.5.0"
 
     assert_includes formula, 'version "1.5.0"'
-    assert_includes formula, <<~RUBY.lines.map { |line| "    #{line}" }.join
-      on_arm do
-        url "https://github.com/loaful/corex/releases/download/v1.5.0/corex_1.5.0_darwin_arm64.tar.gz"
-        sha256 "#{"a" * 64}"
+    assert_includes formula, <<~RUBY.gsub(/^(?=.)/, "  ")
+      on_macos do
+        on_arm do
+          url "#{base}/corex_1.5.0_darwin_arm64.tar.gz"
+          sha256 "#{"a" * 64}"
+        end
+
+        on_intel do
+          url "#{base}/corex_1.5.0_darwin_amd64.tar.gz"
+          sha256 "#{"b" * 64}"
+        end
       end
-    RUBY
-    assert_includes formula, <<~RUBY.lines.map { |line| "    #{line}" }.join
-      on_intel do
-        url "https://github.com/loaful/corex/releases/download/v1.5.0/corex_1.5.0_linux_amd64.tar.gz"
-        sha256 "#{"d" * 64}"
+
+      on_linux do
+        on_arm do
+          url "#{base}/corex_1.5.0_linux_arm64.tar.gz"
+          sha256 "#{"c" * 64}"
+        end
+
+        on_intel do
+          url "#{base}/corex_1.5.0_linux_amd64.tar.gz"
+          sha256 "#{"d" * 64}"
+        end
       end
     RUBY
   end
