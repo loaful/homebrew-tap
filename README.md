@@ -23,6 +23,8 @@ corex install setup
 
 `corex install setup` installs the skill and hooks for every agent it finds.
 
+`Formula/corex.rb` is updated automatically by `.github/workflows/update-corex.yml`, which checks hourly for a new `loaful/corex` release.
+
 Upgrade:
 
 ```bash
