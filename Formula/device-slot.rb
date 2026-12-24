@@ -1,29 +1,29 @@
 class DeviceSlot < Formula
   desc "Leased Android/iOS device pool and encrypted remote debug bridge for coding agents"
   homepage "https://github.com/loaful/device-slot"
-  version "2.2.0"
+  version "2.3.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/loaful/device-slot/releases/download/v2.2.0/device-slot_v2.2.0_darwin_arm64.tar.gz"
-      sha256 "f8c61a6e119fa9852cf55e56b4b18f0cde4b69ff9b4e2c7d80d0dfedd61ce68e"
+      url "https://github.com/loaful/device-slot/releases/download/v2.3.0/device-slot_v2.3.0_darwin_arm64.tar.gz"
+      sha256 "4c09cbb2fca3c67cb1c0367be6ebca0e32f37cc953debb3fe3e456c3de755f52"
     end
 
     on_intel do
-      url "https://github.com/loaful/device-slot/releases/download/v2.2.0/device-slot_v2.2.0_darwin_amd64.tar.gz"
-      sha256 "c02209cf92e95b812a9b00f64cb5f8daa31b5b08e610a87e5afa1cd466fac626"
+      url "https://github.com/loaful/device-slot/releases/download/v2.3.0/device-slot_v2.3.0_darwin_amd64.tar.gz"
+      sha256 "d25a8e5d41f428ca7e66fab0532c451c170f95c94f4496e6720f7c9f1463429a"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/loaful/device-slot/releases/download/v2.2.0/device-slot_v2.2.0_linux_arm64.tar.gz"
-      sha256 "2c47dea26cac826ecfd3483384c428b92bc10c19501a609fe5a325f13b5a16c4"
+      url "https://github.com/loaful/device-slot/releases/download/v2.3.0/device-slot_v2.3.0_linux_arm64.tar.gz"
+      sha256 "328df6ec5b7bae59d802de8e7f76431450a92315c913022416c17855db6a91ec"
     end
 
     on_intel do
-      url "https://github.com/loaful/device-slot/releases/download/v2.2.0/device-slot_v2.2.0_linux_amd64.tar.gz"
-      sha256 "182b00cb004dd060acafbb2c7f819d28c3cc44f145a88f26bb5126b719480bb6"
+      url "https://github.com/loaful/device-slot/releases/download/v2.3.0/device-slot_v2.3.0_linux_amd64.tar.gz"
+      sha256 "386ebef2cf44da994412442be14ae2d59a7ff298afd3af13fbb1a334f3bf92f4"
     end
   end
 
