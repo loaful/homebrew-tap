@@ -4,10 +4,13 @@ module CorexFormula
   REPOSITORY = "loaful/corex"
   TARGETS = %w[darwin_arm64 darwin_amd64 linux_arm64 linux_amd64].freeze
 
+  # Only stable releases reach users; .github/workflows/update-corex.yml applies the same rule before downloading.
+  STABLE_TAG = /\Av((?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*))\z/
+
   module_function
 
   def render(tag, checksum_text)
-    match = tag.match(/\Av(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)\z/)
+    match = tag.match(STABLE_TAG)
     raise ArgumentError, "invalid release tag: #{tag}" unless match
 
     version = match[1]
