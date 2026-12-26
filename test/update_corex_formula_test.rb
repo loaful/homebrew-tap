@@ -89,9 +89,26 @@ class UpdateCorexFormulaTest < Minitest::Test
     assert_includes error.message, "malformed checksum line"
   end
 
-  def test_rejects_invalid_release_tag
-    assert_raises(ArgumentError) do
-      CorexFormula.render("latest", CHECKSUMS)
+  def test_accepts_stable_release_tags
+    %w[v0.37.0 v1.0.0 v1.10.0 v10.20.30].each do |tag|
+      version = tag.delete_prefix("v")
+      formula = CorexFormula.render(tag, CHECKSUMS.gsub("1.5.0", version))
+
+      assert_includes formula, %(version "#{version}")
+    end
+  end
+
+  # The checksums match each tag's version, so only the tag check can reject it.
+  def test_rejects_tags_that_are_not_stable_releases
+    %w[
+      latest 1.5.0 v1.5 v1.5.0.1
+      v1.5.0-rc.1 v1.5.0-fix v1.5.0+b v1.5.0-rc.1+b
+      v01.5.0 v1.05.0 v1.5.00
+    ].push("v1.5.0\n").each do |tag|
+      checksums = CHECKSUMS.gsub("1.5.0", tag.strip.delete_prefix("v"))
+      error = assert_raises(ArgumentError, tag.inspect) { CorexFormula.render(tag, checksums) }
+
+      assert_includes error.message, "invalid release tag", tag.inspect
     end
   end
 end
