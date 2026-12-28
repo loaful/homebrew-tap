@@ -1,32 +1,32 @@
 class Corex < Formula
   desc "Coding agents in Rex terminals message each other over AMQ"
   homepage "https://github.com/loaful/corex"
-  version "1.11.0"
+  version "1.12.0"
   license "MIT"
 
   depends_on "avivsinai/tap/amq"
 
   on_macos do
     on_arm do
-      url "https://github.com/loaful/corex/releases/download/v1.11.0/corex_1.11.0_darwin_arm64.tar.gz"
-      sha256 "3c9a02401169300529d138981a90157baf72d74f7a182829cb09664b1e048ca3"
+      url "https://github.com/loaful/corex/releases/download/v1.12.0/corex_1.12.0_darwin_arm64.tar.gz"
+      sha256 "432e307865e005651511464e810a1073c8c78cc7150ca7fc3900418ed23c617d"
     end
 
     on_intel do
-      url "https://github.com/loaful/corex/releases/download/v1.11.0/corex_1.11.0_darwin_amd64.tar.gz"
-      sha256 "4c79cf53dc3f2a33ec683d2e6820fa987df2ef522e4e953a24477c44a63f1562"
+      url "https://github.com/loaful/corex/releases/download/v1.12.0/corex_1.12.0_darwin_amd64.tar.gz"
+      sha256 "25ef76bdb57edfb326af59b2ca5539d61ce3c06b79ffe18dcd279879452fa47c"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/loaful/corex/releases/download/v1.11.0/corex_1.11.0_linux_arm64.tar.gz"
-      sha256 "c4ddd18c3d3aa5179fc10bbce420db7eefbcd60bc99c4bfb8708470fbeff0a79"
+      url "https://github.com/loaful/corex/releases/download/v1.12.0/corex_1.12.0_linux_arm64.tar.gz"
+      sha256 "cad7bfb02b625c7b3f70eee38984cef584499a55d06a2cc5683ebf96a7ad38c7"
     end
 
     on_intel do
-      url "https://github.com/loaful/corex/releases/download/v1.11.0/corex_1.11.0_linux_amd64.tar.gz"
-      sha256 "3ffb41d9d21f4ce0c4807ccfcc71a832fea13e18fbc748ae1b7920f296bd9345"
+      url "https://github.com/loaful/corex/releases/download/v1.12.0/corex_1.12.0_linux_amd64.tar.gz"
+      sha256 "1def63affdad211ff4ccacbbb58f1f1f7cead50265c1ed8e1ba3e5d805e189e2"
     end
   end
 
