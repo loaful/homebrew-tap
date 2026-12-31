@@ -140,7 +140,7 @@ class UpdateAgentrigFormulaTest < Minitest::Test
     end
   end
 
-  def test_cli_writes_formula_atomically_and_rejects_bad_arguments
+  def test_cli_writes_formula_and_rejects_bad_arguments
     Dir.mktmpdir do |dir|
       sums_path = File.join(dir, "SHA256SUMS")
       formula_path = File.join(dir, "agentrig.rb")
@@ -154,6 +154,26 @@ class UpdateAgentrigFormulaTest < Minitest::Test
       _stdout, stderr, status = Open3.capture3(RbConfig.ruby, SCRIPT_PATH, "v1.0.0")
       assert_equal 2, status.exitstatus
       assert_includes stderr, "usage:"
+    end
+  end
+
+  def test_cli_preserves_existing_formula_and_cleans_temp_file_on_failure
+    Dir.mktmpdir do |dir|
+      sums_path = File.join(dir, "SHA256SUMS")
+      formula_path = File.join(dir, "agentrig.rb")
+      File.write(sums_path, CHECKSUMS)
+      File.write(formula_path, "existing formula\n")
+
+      _stdout, _stderr, status = Open3.capture3(RbConfig.ruby, SCRIPT_PATH, "v1.0.0-rc.1", sums_path, formula_path)
+      refute status.success?
+      assert_equal "existing formula\n", File.read(formula_path)
+      assert_equal %w[SHA256SUMS agentrig.rb], Dir.children(dir).sort
+
+      blocking_dir = File.join(dir, "occupied.rb")
+      Dir.mkdir(blocking_dir)
+      _stdout, _stderr, status = Open3.capture3(RbConfig.ruby, SCRIPT_PATH, "v1.0.0", sums_path, blocking_dir)
+      refute status.success?
+      assert_equal %w[SHA256SUMS agentrig.rb occupied.rb], Dir.children(dir).sort
     end
   end
 
