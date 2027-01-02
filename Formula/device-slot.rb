@@ -1,5 +1,5 @@
 class DeviceSlot < Formula
-  desc "Leased Android/iOS device pool and encrypted remote debug bridge for coding agents"
+  desc "Leased Android/iOS device pool and remote debug bridge for coding agents"
   homepage "https://github.com/loaful/device-slot"
   version "3.1.2"
 
